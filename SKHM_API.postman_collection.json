@@ -1,0 +1,484 @@
+{
+    "info": {
+        "name": "SKHM API Collection",
+        "description": "Collection untuk testing API SKHM (Surat Keterangan Hak Milik)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Register User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"123456\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/auth/register",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login User",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "pm.environment.set(\"user_token\", jsonData.token);"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"budi@example.com\",\n  \"password\": \"123456\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/auth/login",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Register Admin",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nama\": \"Admin SKHM\",\n  \"email\": \"admin@skhm.com\",\n  \"password\": \"123456\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/auth/register-admin",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "auth",
+                                "register-admin"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login Admin",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "pm.environment.set(\"admin_token\", jsonData.token);"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"admin@skhm.com\",\n  \"password\": \"123456\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/auth/login-admin",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "auth",
+                                "login-admin"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "SKHM - User",
+            "item": [
+                {
+                    "name": "Create Pengajuan SKHM",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "nama_penandatangan",
+                                    "value": "Kepala Desa Sukamaju",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "nik_penandatangan",
+                                    "value": "3201234567890001",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "alamat_penandatangan",
+                                    "value": "Jl. Raya Desa No. 1, Sukamaju",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "jabatan",
+                                    "value": "Kepala Desa",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "nama_desa_lurah",
+                                    "value": "Desa Sukamaju",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "nama_pemohon",
+                                    "value": "Budi Santoso",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "nik_pemohon",
+                                    "value": "3201234567890002",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "alamat_pemohon",
+                                    "value": "Jl. Mawar No. 10, RT 01/RW 02",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "usia",
+                                    "value": "35",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "lokasi_tanah",
+                                    "value": "Jl. Melati No. 5, RT 02/RW 03, Desa Sukamaju",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "luas_tanah",
+                                    "value": "500",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "batas_utara",
+                                    "value": "Jalan Raya",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "batas_timur",
+                                    "value": "Tanah Pak Ahmad",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "batas_selatan",
+                                    "value": "Sawah",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "batas_barat",
+                                    "value": "Sungai",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "file_ktp",
+                                    "type": "file",
+                                    "src": []
+                                },
+                                {
+                                    "key": "file_kk",
+                                    "type": "file",
+                                    "src": []
+                                },
+                                {
+                                    "key": "file_bukti_kepemilikan",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get My Submissions",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm/my-submissions",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm",
+                                "my-submissions"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Pengajuan by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{user_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "SKHM - Admin",
+            "item": [
+                {
+                    "name": "Get All Pengajuan",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Status - Setujui",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"disetujui\",\n  \"catatan\": \"Pengajuan disetujui. Silakan ambil surat di kantor desa.\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm/status/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm",
+                                "status",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Status - Tolak",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"ditolak\",\n  \"catatan\": \"Dokumen bukti kepemilikan tidak lengkap.\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm/status/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm",
+                                "status",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Pengajuan",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Upload Sertifikat",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{admin_token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "sertifikat",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "http://localhost:5000/api/skhm/upload-sertifikat/1",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "5000",
+                            "path": [
+                                "api",
+                                "skhm",
+                                "upload-sertifikat",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
