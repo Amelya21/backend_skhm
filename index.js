@@ -14,4 +14,8 @@ app.use("/api/auth", authRoute);
 const skhmRoute = require("./routes/skhmRoute");
 app.use("/api/skhm", skhmRoute);
 
+// Route KTP
+const ktpRoute = require("./routes/ktpRoute");
+app.use("/api/ktp", ktpRoute);
+
 app.listen(5000, () => console.log("Server running on port 5000"));

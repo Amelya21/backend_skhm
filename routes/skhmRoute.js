@@ -4,6 +4,7 @@ const db = require("../config/db");
 const multer = require("multer");
 const path = require("path");
 const auth = require("../middleware/auth");
+const ktpService = require("../services/ktpService");
 
 // ========================================
 // MULTER CONFIGURATION FOR FILE UPLOAD
@@ -66,7 +67,7 @@ router.post(
     { name: "file_kk", maxCount: 1 },
     { name: "file_bukti_kepemilikan", maxCount: 1 },
   ]),
-  (req, res) => {
+  async (req, res) => {
     try {
       // Validasi file upload
       if (!req.files || !req.files.file_ktp || !req.files.file_kk || !req.files.file_bukti_kepemilikan) {
@@ -121,6 +122,41 @@ router.post(
       ) {
         return res.status(400).json({
           message: "Semua field wajib diisi!",
+        });
+      }
+
+      // Validasi format NIK
+      const nikRegex = /^\d{16}$/;
+      if (!nikRegex.test(nik_pemohon) || !nikRegex.test(nik_penandatangan)) {
+        return res.status(400).json({
+          message: "Format NIK tidak valid. NIK harus terdiri dari 16 digit angka."
+        });
+      }
+
+      // Verifikasi NIK pemohon di database KTP
+      try {
+        const ktpPemohon = await ktpService.verifyNik(nik_pemohon);
+        
+        if (!ktpPemohon.isValid) {
+          return res.status(400).json({
+            message: "NIK pemohon tidak terdaftar di database kependudukan. Pastikan NIK yang dimasukkan benar."
+          });
+        }
+
+        // Verifikasi NIK penandatangan (jika berbeda dengan pemohon)
+        if (nik_pemohon !== nik_penandatangan) {
+          const ktpPenandatangan = await ktpService.verifyNik(nik_penandatangan);
+          
+          if (!ktpPenandatangan.isValid) {
+            return res.status(400).json({
+              message: "NIK penandatangan tidak terdaftar di database kependudukan. Pastikan NIK yang dimasukkan benar."
+            });
+          }
+        }
+      } catch (error) {
+        console.error('Error during NIK verification:', error);
+        return res.status(500).json({
+          message: error.message || "Terjadi kesalahan saat memverifikasi NIK. Silakan coba lagi nanti."
         });
       }
 
